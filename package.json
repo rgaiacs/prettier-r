@@ -17,5 +17,8 @@
   "homepage": "https://github.com/rgaiacs/prettier-r#readme",
   "devDependencies": {
     "prettier": "^3.6.2"
-  }
+  },
+  "workspaces": [
+    "packages/prettier-r"
+  ]
 }
