@@ -19,6 +19,7 @@
     "prettier": "^3.6.2"
   },
   "workspaces": [
-    "packages/prettier-r"
+    "packages/prettier-r",
+    "packages/r-parser"
   ]
 }
