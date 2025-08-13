@@ -1,25 +1,45 @@
 import { createToken, Lexer } from "chevrotain";
 
-const WhiteSpace = createToken({
+export const WhiteSpace = createToken({
   name: "WhiteSpace",
   pattern: /\s+/,
   group: Lexer.SKIPPED,
 });
 
+export const Integer = createToken({ name: "Integer", pattern: /0|[1-9]\d*/ });
 
-const Integer = createToken({ name: "Integer", pattern: /0|[1-9]\d*/ });
+export const Float = createToken({ name: "Float", pattern: /\d+\.\d+/ });
 
-const Float = createToken({ name: "Float", pattern: /\d+\.\d+/ });
+export const AdditionOperator = createToken({
+  name: "AdditionOperator",
+  pattern: /\+/,
+});
+export const SubtractionOperator = createToken({
+  name: "SubtractionOperator",
+  pattern: /-/,
+});
+export const MultiplicationOperator = createToken({
+  name: "MultiplicationOperator",
+  pattern: /\*/,
+});
+export const DivisionOperator = createToken({
+  name: "DivisionOperator",
+  pattern: /\//,
+});
+export const ExponentiationOperator = createToken({
+  name: "ExponentiationOperator",
+  pattern: /\^/,
+});
+export const ModulusOperator = createToken({
+  name: "ModulusOperator",
+  pattern: /%%/,
+});
+export const IntegerDivisionOperator = createToken({
+  name: "IntegerDivisionOperator",
+  pattern: /%\/%/,
+});
 
-const AdditionOperator = createToken({ name: "AdditionOperator", pattern: /\+/ });
-const SubtractionOperator = createToken({ name: "SubtractionOperator", pattern: /-/ });
-const MultiplicationOperator = createToken({ name: "MultiplicationOperator", pattern: /\*/ });
-const DivisionOperator = createToken({ name: "DivisionOperator", pattern: /\// });
-const ExponentiationOperator = createToken({ name: "ExponentiationOperator", pattern: /\^/ });
-const ModulusOperator = createToken({ name: "ModulusOperator", pattern: /%%/ });
-const IntegerDivisionOperator = createToken({ name: "IntegerDivisionOperator", pattern: /%\/%/ });
-
-let allTokens = [
+export const allTokens = [
   WhiteSpace,
   Integer,
   Float,
@@ -32,6 +52,14 @@ let allTokens = [
   AdditionOperator,
 ];
 
-let RLexer = new Lexer(allTokens);
+export const RLexer = new Lexer(allTokens);
 
-export default RLexer;
+export default function lex(inputText) {
+  const lexingResult = RLexer.tokenize(inputText);
+
+  if (lexingResult.errors.length > 0) {
+    throw Error("Sad Sad Panda, lexing errors detected");
+  }
+
+  return lexingResult;
+}
