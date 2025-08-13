@@ -1,7 +1,6 @@
 {
   "name": "r-parser",
   "version": "0.0.1",
-  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -10,5 +9,8 @@
   "bugs": {
     "url": "https://github.com/rgaiacs/prettier-r/issues"
   },
-  "homepage": "https://github.com/rgaiacs/prettier-r#readme"
+  "homepage": "https://github.com/rgaiacs/prettier-r#readme",
+  "dependencies": {
+    "chevrotain": "^11.0.3"
+  }
 }
