@@ -1,0 +1,19 @@
+{
+  "name": "prettier-r",
+  "version": "0.0.1",
+  "description": "Opinionated code formatter for R",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgaiacs/prettier-r.git"
+  },
+  "author": "Raniere Silva",
+  "license": " AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/rgaiacs/prettier-r/issues"
+  },
+  "homepage": "https://github.com/rgaiacs/prettier-r#readme"
+}
